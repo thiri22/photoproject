@@ -1,8 +1,7 @@
 from django.shortcuts import render
 
 # Create your views here.
-from django.views.generic import TemplateView, ListView, DetailView, DeleteView
-from django.views.generic import CreateView
+from django.views.generic import TemplateView, ListView, DetailView, DeleteView, CreateView
 from django.urls import reverse_lazy
 from .forms import PhotoPostForm
 from django.utils.decorators import method_decorator
@@ -49,15 +48,16 @@ class UserView(ListView):
         return user_list
     
 class PhotoDetailView(DetailView):
-    template_name = 'detail.html'
+    template_name = 'photo_detail.html'
     model = PhotoPost
 
 class MypageView(ListView):
     template_name = 'mypage.html'
     paginate_by = 9
     def get_queryset(self):
-        queryset = PhotoPost.objects.filter(user=self.request.user).order_by('_posted_at')
+        queryset = PhotoPost.objects.filter(user=self.request.user).order_by('-posted_at')
         return queryset
+    
 class PhotoDeleteView(DeleteView):
     model = PhotoPost
     template_name = 'photo_delete.html'
